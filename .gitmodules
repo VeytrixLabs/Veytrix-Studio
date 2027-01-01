@@ -1,0 +1,20 @@
+[submodule "sources/remotion"]
+	path = sources/remotion
+	url = https://github.com/remotion-dev/skills.git
+	shallow = true
+[submodule "sources/anthropic"]
+	path = sources/anthropic
+	url = https://github.com/anthropics/skills.git
+	shallow = true
+[submodule "sources/elevenlabs"]
+	path = sources/elevenlabs
+	url = https://github.com/elevenlabs/skills.git
+	shallow = true
+[submodule "sources/awesome"]
+	path = sources/awesome
+	url = https://github.com/sickn33/agentic-awesome-skills.git
+	shallow = true
+[submodule "sources/higgsfield"]
+	path = sources/higgsfield
+	url = https://github.com/seancrowe01/higgsfield-claude-toolkit.git
+	shallow = true
