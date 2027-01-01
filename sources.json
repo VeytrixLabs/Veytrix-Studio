@@ -1,27 +1,14 @@
-[
-  {
+{
+  "motion": {
     "repo": "remotion-dev/skills",
-    "ref": "82b4a2d87e24bab5384976b91a8aa2ed3da4162a",
-    "id": "remotion"
+    "ref": "82b4a2d87e24bab5384976b91a8aa2ed3da4162a"
   },
-  {
+  "workbench": {
     "repo": "anthropics/skills",
-    "ref": "719bc4d770751e89b8937629f83a2f87bcdef070",
-    "id": "anthropic"
+    "ref": "719bc4d770751e89b8937629f83a2f87bcdef070"
   },
-  {
-    "repo": "elevenlabs/skills",
-    "ref": "0b96c4747da23706eb3dcd1a305f3424417d3c10",
-    "id": "elevenlabs"
-  },
-  {
+  "library": {
     "repo": "sickn33/agentic-awesome-skills",
-    "ref": "a01463c8bbe23bf7a91ae901ae70a11ca6c1a268",
-    "id": "awesome"
-  },
-  {
-    "repo": "seancrowe01/higgsfield-claude-toolkit",
-    "ref": "22988c987d65786d9319b1fc931021631d116ed2",
-    "id": "higgsfield"
+    "ref": "a01463c8bbe23bf7a91ae901ae70a11ca6c1a268"
   }
-]
+}

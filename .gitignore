@@ -1,5 +1,7 @@
-.agents/skills/veytrix-*/
-catalog.json
-__pycache__/
 .env*
+.venv/
+.veytrix/
+__pycache__/
 output/
+catalog.json
+.agents/skills/veytrix-*/

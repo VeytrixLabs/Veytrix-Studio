@@ -1,50 +1,62 @@
 # Veytrix Studio
 
-Five version-pinned collections for Antigravity. Discover commands with `/studio-library`. Local aliases use the `/veytrix-` prefix. This is an independent integration by VeytrixLabs. Original skill files, support scripts, authorship and licensing remain upstream.
+**496 Veytrix commands for Antigravity** · [Browse all commands](COMMANDS.md) · [Source mapping](skills.tsv)
 
-## Install on Windows
+Make an OBS Short, synthesize a Hindi voiceover, add an instrumental beat or edit a local clip. The eight core commands run without a media subscription. Another 488 commands load selected third-party guides when used. A guide is a set of instructions, not an installed application.
 
-Install Git and Python 3.10 or later. Run these commands in PowerShell from a short parent path to reduce Windows path length issues.
+## Windows quick start
+
+Install Git and Python 3.12 x64. Open PowerShell in a short path and run:
 
 ```powershell
 git clone https://github.com/VeytrixLabs/Veytrix-Studio.git
 cd Veytrix-Studio
-py -3 setup.py
+.\INSTALL.bat
 ```
 
-Alternatively, after cloning, double-click INSTALL.bat. Use a Git clone, since the installer reads Git submodule references. Open the **Veytrix-Studio** root in local Antigravity after setup. Start a new chat. Reload the workspace after adding more commands. The local installer downloads code and registers instructions, without running provider installers or using API credits.
+Open the cloned **Veytrix-Studio** folder in Antigravity after the tests pass. Start a new chat and try:
 
-### Smaller installation
+> /veytrix-obs Meri latest OBS recording se 30 second ka Short banao. Hindi narration, gaming BGM aur SFX lagao.
 
-The Awesome collection contains thousands of entries. For limited RAM or a faster startup, use this instead of the full setup in a fresh clone.
+Stop OBS recording first. The default input directory is `D:\OBS`. You can supply a different folder or file in your prompt. The editor samples eight frames and renders one continuous segment. Local processing preserves the original recording. Preview images and exports remain in `output`. Antigravity may send chat context or previews to its model provider.
 
-```powershell
-py -3 setup.py --only remotion anthropic elevenlabs higgsfield
-```
+## Core commands
 
-Run setup without flags later to add the full collection. Already installed providers stay registered. To find a command locally run `py -3 setup.py --find captions`. The generated catalog.json lists command names and original paths. Duplicate or long names receive a stable suffix. If an agent cannot list all aliases, use /studio-library to select one by topic.
-
-## Try it
-
-| Task | Prompt |
+| Command | Result |
 | --- | --- |
-| Product ad | `/veytrix-hypermotion Plan a 15-second vertical headphone reveal. Draft the prompt only.` |
-| Video | `/veytrix-remotion-create Create a 9:16 intro using my local clips.` |
-| Subtitles | `/veytrix-remotion-captions Add timed captions to my video.` |
-| New skill | `/veytrix-anthropic-skill-creator Design a reusable editing checklist.` |
-| Music | `/veytrix-elevenlabs-music Draft a brief for a soft instrumental loop.` |
-| Discovery | `/studio-library Find the best skills for a YouTube intro and thumbnail.` |
+| /veytrix-obs | Narrated OBS clip with music and effects |
+| /veytrix-studio | Coordinate footage, narration and soundtrack |
+| /veytrix-video | Trim, join, resize and mix local footage |
+| /veytrix-voice | Synthetic Hindi or English narration |
+| /veytrix-song | Electronic vocoder vocals with accompaniment |
+| /veytrix-bgm | Instrumental relax, pop, gaming or lo-fi music |
+| /veytrix-sfx | Ten synthesized effects including whoosh, coin and boom |
+| /veytrix-library | Find a command by topic |
 
-## Sources and terms
+## What's changed
 
-- [remotion-dev/skills](https://github.com/remotion-dev/skills/tree/82b4a2d87e24bab5384976b91a8aa2ed3da4162a) — Remotion video skills. Review the Remotion License for your usage.
-- [anthropics/skills](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070) — Anthropic skills. Check the license inside each skill.
-- [elevenlabs/skills](https://github.com/elevenlabs/skills/tree/0b96c4747da23706eb3dcd1a305f3424417d3c10) — ElevenLabs toolkit. MIT for the code. Voice, music and other hosted features need an API key and may require payment.
-- [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills/tree/a01463c8bbe23bf7a91ae901ae70a11ca6c1a268) — Agentic Awesome Skills. Original code MIT, original writing CC BY 4.0. Imported skills retain their own terms.
-- [seancrowe01/higgsfield-claude-toolkit](https://github.com/seancrowe01/higgsfield-claude-toolkit/tree/22988c987d65786d9319b1fc931021631d116ed2) — Sean Crowe’s community toolkit, MIT. Only the Higgsfield hypermotion-video skill is registered from this source. Live rendering requires authenticated Higgsfield access and may consume credits.
+- All active commands use one prefix, `/veytrix-`. Try `/veytrix-motion-create`, `/veytrix-captions`, `/veytrix-skill-creator`, `/veytrix-roblox-luau` or `/veytrix-youtube-seo`.
+- Removed the ElevenLabs and Higgsfield integrations, including Hypermotion. Local sound tools use eSpeak NG, NumPy and FFmpeg. They do not imitate hosted voice or video models.
+- Replaced bulk submodule imports with a curated list. Excluded known paid or account-dependent workflows and many unverified entries. Some free skills may also be absent. The count is commands, not unique capabilities.
+- The included guides target local, no-cost workflows for individual creators. No payment or API key is requested by setup. Antigravity usage limits and third-party licensing still apply.
 
-The four main collections are scanned for SKILL.md files in their skill directories. The complete repositories are Git submodules. New names are local aliases only. The installer prints actual counts. Counts are not a promise of unique workflows or compatibility. Some tools require Node.js, an MCP server, a vendor account or a particular agent. The library does not provide a subscription or a standalone local video model.
+## Upgrade an existing clone
 
-## Troubleshooting and privacy
+In the repository root run `git pull --ff-only`, then run `INSTALL.bat` again. Restart the workspace. If Git reports local changes, keep them and use a fresh clone in another directory. The installer archives obsolete generated commands under `.veytrix/archive` as text. It leaves custom files and previous submodule downloads alone. Old source folders may remain on disk and are no longer registered by this installer. A fresh clone avoids those leftovers.
 
-Do not put keys in prompts or commit .env files. Review the selected source and any command before allowing execution, uploads or payments. Use a separate workspace for untrusted code. Never auto-run the whole catalog. For a failed fetch, check GitHub access, then run setup again. If a pin differs, use a clean clone instead of overwriting local changes. A downloaded ZIP omits the upstream repositories.
+## Guides and downloads
+
+Setup generates the workspace command files from [skills.tsv](skills.tsv). Use `py -3 setup.py --find roblox` to search them. On first use, `py -3 setup.py --guide veytrix-roblox-luau` fetches the selected guide directory from the pinned Git revision. Git stores its cache in `.veytrix`. This requires internet access. Check a guide's requirements before following it. Some need free local software such as Blender, Godot or Node.js. Do not use paid options or cloud accounts suggested by external documentation. If a guide triggers the billing keyword check, the loader stops. This check is precautionary and cannot certify every linked dependency or future pricing change.
+
+| Source | Commands | Terms |
+| --- | ---: | --- |
+| Veytrix local tools and library | 8 | Local rendering and search |
+| [Agentic Awesome Skills](https://github.com/sickn33/agentic-awesome-skills/tree/a01463c8bbe23bf7a91ae901ae70a11ca6c1a268) | 465 | Selected entries. Original writing CC BY 4.0, code MIT, individual contributions retain their own licenses. |
+| [Anthropic Skills](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070) | 16 | Document, design and development instructions. Check the individual skill license. |
+| [Remotion Skills](https://github.com/remotion-dev/skills/tree/82b4a2d87e24bab5384976b91a8aa2ed3da4162a) | 7 | Only use under the [free license](https://github.com/remotion-dev/skills/blob/82b4a2d87e24bab5384976b91a8aa2ed3da4162a/LICENSE.md) if eligible. Individuals qualify. Larger commercial teams should use local FFmpeg instead. |
+
+Veytrix names are workspace aliases. Original authors retain credit. Source names in the mapping and licenses identify upstream material.
+
+## Tests
+
+Run `py -3 check.py` for registration and migration checks. Run `.\.venv\Scripts\python.exe studio.py test` for media smoke tests. These checks do not exercise all third-party guides or Antigravity itself.
